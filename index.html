@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Download Our App</title>
+<script>
+var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+if (/android/i.test(userAgent)) {
+  window.location.href = "https://play.google.com/store/apps/details?id=my.com.muamalat.atlas&hl=ms";
+} 
+else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+  window.location.href = "https://apps.apple.com/app/id6738070685";
+} 
+else {
+  window.location.href = "https://yourwebsite.com";
+}
+</script>
+</head>
+
+<body style="font-family:Arial;text-align:center;margin-top:100px;">
+<h2>Redirecting you to download the app...</h2>
+</body>
+</html>
