@@ -1,19 +1,44 @@
-<script>
-function detectDevice() {
-  var ua = navigator.userAgent || navigator.vendor || window.opera;
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Download Bank Muamalat App</title>
 
-  if (/android/i.test(ua)) {
-    window.location.href = "https://play.google.com/store/apps/details?id=my.com.muamalat.atlas&hl=ms";
-    return;
-  }
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FEWHHBS6YP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FEWHHBS6YP');
+  </script>
 
-  if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
-    window.location.href = "https://apps.apple.com/app/id6738070685";
-    return;
-  }
+  <script>
+    function detectDevice() {
+      var ua = navigator.userAgent || navigator.vendor || window.opera;
 
-  window.location.href = "https://flexagift.com";
-}
+      // Android
+      if (/android/i.test(ua)) {
+        window.location.href = "https://play.google.com/store/apps/details?id=my.com.muamalat.atlas&hl=ms";
+        return;
+      }
 
-setTimeout(detectDevice, 200);
-</script>
+      // iOS
+      if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+        window.location.href = "https://apps.apple.com/app/id6738070685";
+        return;
+      }
+
+      // Fallback (desktop or others)
+      window.location.href = "https://www.muamalat.com.my";
+    }
+
+    // Delay so analytics can fire properly
+    setTimeout(detectDevice, 500);
+  </script>
+
+</head>
+
+<body style="font-family:Arial; text-align:center; margin-top:100px;">
+  <h2>Redirecting you to Bank Muamalat App...</h2>
+</body>
+</html>
